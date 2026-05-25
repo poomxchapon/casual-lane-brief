@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html><head>
+<meta charset="UTF-8">
+<title>Meshy Model Preview</title>
+<style>
+body{margin:0;background:#111;overflow:hidden;font-family:system-ui}
+canvas{display:block}
+#info{position:absolute;top:16px;left:16px;color:#aaa;font-size:13px;background:rgba(0,0,0,.6);padding:8px 14px;border-radius:8px}
+</style>
+</head><body>
+<div id="info">Meshy AI — VR Player (meshy-5, 5 credits)<br>ลากเมาส์ = หมุน | Scroll = ซูม</div>
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}
+</script>
+<script type="module">
+import * as THREE from 'three';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x1a1a2e);
+
+const camera = new THREE.PerspectiveCamera(50, innerWidth/innerHeight, 0.1, 100);
+camera.position.set(0, 1.2, 3);
+
+const renderer = new THREE.WebGLRenderer({antialias:true});
+renderer.setSize(innerWidth, innerHeight);
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.5;
+document.body.appendChild(renderer.domElement);
+
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true;
+controls.target.set(0, 0.8, 0);
+
+scene.add(new THREE.AmbientLight(0x8899bb, 0.6));
+const dir = new THREE.DirectionalLight(0xffffff, 1.2);
+dir.position.set(3, 5, 4);
+scene.add(dir);
+const back = new THREE.DirectionalLight(0x6366f1, 0.4);
+back.position.set(-2, 3, -3);
+scene.add(back);
+
+const grid = new THREE.GridHelper(4, 20, 0x333355, 0x222244);
+scene.add(grid);
+
+new GLTFLoader().load('vr-player.glb', (gltf) => {
+  const m = gltf.scene;
+  const box = new THREE.Box3().setFromObject(m);
+  const size = box.getSize(new THREE.Vector3());
+  const s = 1.7 / size.y;
+  m.scale.setScalar(s);
+  const center = box.getCenter(new THREE.Vector3()).multiplyScalar(s);
+  m.position.set(-center.x, -box.min.y * s, -center.z);
+  scene.add(m);
+  controls.target.set(0, 0.85, 0);
+});
+
+addEventListener('resize', () => {
+  camera.aspect = innerWidth/innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(innerWidth, innerHeight);
+});
+
+(function animate(){
+  requestAnimationFrame(animate);
+  controls.update();
+  renderer.render(scene, camera);
+})();
+</script>
+</body></html>

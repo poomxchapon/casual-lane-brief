@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Casual Lane 4×10 — Fortal XR Arena Brief</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#0a0e17;--card:#111827;--border:#1e293b;
+  --text:#e2e8f0;--muted:#94a3b8;--accent:#6366f1;
+  --accent2:#818cf8;--green:#22c55e;--amber:#f59e0b;
+  --cyan:#06b6d4;
+}
+body{background:var(--bg);color:var(--text);font-family:'Segoe UI',system-ui,-apple-system,sans-serif;line-height:1.6}
+.container{max-width:960px;margin:0 auto;padding:24px 20px}
+.hero{text-align:center;padding:60px 20px 40px;position:relative}
+.hero::before{content:'';position:absolute;top:0;left:50%;transform:translateX(-50%);width:200px;height:2px;background:linear-gradient(90deg,transparent,var(--accent),transparent)}
+.badge{display:inline-block;background:var(--accent);color:#fff;font-size:11px;font-weight:700;letter-spacing:2px;padding:4px 14px;border-radius:20px;margin-bottom:16px;text-transform:uppercase}
+.hero h1{font-size:clamp(28px,5vw,42px);font-weight:800;letter-spacing:-0.5px;margin-bottom:8px}
+.hero h1 span{color:var(--accent2)}
+.hero p{color:var(--muted);font-size:15px;max-width:500px;margin:0 auto}
+.hero .meta{margin-top:16px;font-size:13px;color:var(--muted)}
+section{margin-bottom:48px}
+.section-header{display:flex;align-items:center;gap:12px;margin-bottom:20px;padding-bottom:12px;border-bottom:1px solid var(--border)}
+.section-icon{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
+.section-header h2{font-size:20px;font-weight:700}
+.section-header .sub{color:var(--muted);font-size:13px;margin-top:2px}
+.icon-price{background:rgba(34,197,94,.15);color:var(--green)}
+.icon-led{background:rgba(6,182,212,.15);color:var(--cyan)}
+.icon-3d{background:rgba(99,102,241,.15);color:var(--accent2)}
+.card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:24px;margin-bottom:16px}
+.card-title{font-size:15px;font-weight:700;margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.card-title .tag{font-size:11px;background:rgba(99,102,241,.2);color:var(--accent2);padding:2px 8px;border-radius:6px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;color:var(--muted);font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:0.5px;padding:8px 12px;border-bottom:1px solid var(--border)}
+td{padding:10px 12px;border-bottom:1px solid rgba(30,41,59,.5)}
+tr:last-child td{border-bottom:none}
+.text-right{text-align:right}
+.text-center{text-align:center}
+.total-row{background:rgba(99,102,241,.08);font-weight:700}
+.total-row td{border-bottom:none;padding:12px}
+.highlight{color:var(--accent2);font-weight:700}
+.note{font-size:12px;color:var(--muted);margin-top:8px;padding:8px 12px;background:rgba(148,163,184,.05);border-radius:8px;border-left:3px solid var(--border)}
+.summary-box{background:linear-gradient(135deg,rgba(99,102,241,.1),rgba(6,182,212,.05));border:1px solid rgba(99,102,241,.3);border-radius:14px;padding:24px;text-align:center;margin-top:20px}
+.summary-box .label{font-size:13px;color:var(--muted);margin-bottom:4px}
+.summary-box .amount{font-size:36px;font-weight:800;color:var(--accent2)}
+.summary-box .unit{font-size:16px;color:var(--muted);margin-left:4px}
+.summary-box .breakdown{display:flex;justify-content:center;gap:32px;margin-top:16px;font-size:13px;color:var(--muted)}
+.summary-box .breakdown span{color:var(--text)}
+.led-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.led-option{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:20px;transition:border-color .2s}
+.led-option:hover{border-color:var(--accent)}
+.led-option.recommended{border-color:var(--cyan);position:relative}
+.led-option.recommended::after{content:'แนะนำ';position:absolute;top:-10px;right:16px;background:var(--cyan);color:#000;font-size:11px;font-weight:700;padding:2px 10px;border-radius:10px}
+.led-option h3{font-size:16px;margin-bottom:8px}
+.led-option .size{font-size:28px;font-weight:800;color:var(--cyan);margin-bottom:4px}
+.led-option .sqm{font-size:14px;color:var(--muted)}
+.led-option .desc{font-size:13px;color:var(--muted);margin-top:8px;line-height:1.5}
+.spec{display:inline-block;font-size:11px;background:rgba(148,163,184,.1);color:var(--muted);padding:2px 8px;border-radius:4px;margin-right:4px;margin-bottom:4px}
+footer{text-align:center;padding:40px 20px;color:var(--muted);font-size:12px;border-top:1px solid var(--border)}
+footer a{color:var(--accent2);text-decoration:none}
+
+/* 3D Viewer */
+#viewer-wrapper{position:relative;width:100%;aspect-ratio:16/9;border-radius:14px;overflow:hidden;border:1px solid var(--border);background:#000}
+#viewer-canvas{width:100%;height:100%;display:block;cursor:grab}
+#viewer-canvas:active{cursor:grabbing}
+.viewer-controls{position:absolute;bottom:16px;left:50%;transform:translateX(-50%);display:flex;gap:8px;z-index:10}
+.viewer-controls button{background:rgba(17,24,39,.85);backdrop-filter:blur(8px);color:#e2e8f0;border:1px solid rgba(30,41,59,.8);padding:8px 16px;border-radius:8px;font-size:12px;font-weight:600;cursor:pointer;transition:all .2s}
+.viewer-controls button:hover{background:rgba(99,102,241,.3);border-color:var(--accent)}
+.viewer-controls button.active{background:var(--accent);color:#fff}
+.viewer-hint{position:absolute;top:16px;left:50%;transform:translateX(-50%);background:rgba(0,0,0,.7);backdrop-filter:blur(8px);color:var(--muted);font-size:12px;padding:6px 16px;border-radius:20px;pointer-events:none;transition:opacity .5s;z-index:10}
+.viewer-dims{position:absolute;top:16px;right:16px;background:rgba(0,0,0,.7);color:var(--cyan);font-size:11px;font-weight:700;padding:4px 12px;border-radius:6px;z-index:10}
+
+/* Gallery (reference images) */
+.ref-gallery{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+.ref-gallery img{width:100%;border-radius:10px;border:1px solid var(--border);display:block}
+.ref-gallery .caption{font-size:11px;color:var(--muted);text-align:center;margin-top:6px}
+
+@media(max-width:640px){
+  .container{padding:16px 12px}
+  .card{padding:16px}
+  .summary-box .amount{font-size:28px}
+  .summary-box .breakdown{flex-direction:column;gap:8px}
+  .led-grid{grid-template-columns:1fr}
+  .ref-gallery{grid-template-columns:1fr}
+  table{font-size:12px}
+  th,td{padding:6px 8px}
+}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="badge">Brief Response</div>
+  <h1>Casual Lane <span>4×10</span></h1>
+  <p>รายละเอียดเพิ่มเติมสำหรับห้อง Casual Game Lane ขนาด 4×10 เมตร — Fortal XR Arena</p>
+  <div class="meta">Prepared by NDF Dev &middot; 25 พ.ค. 2026</div>
+</div>
+
+<div class="container">
+
+  <!-- SECTION 1: 3D PERSPECTIVE (moved to top) -->
+  <section>
+    <div class="section-header">
+      <div class="section-icon icon-3d">&#9670;</div>
+      <div>
+        <h2>3D Perspective — Virtual Tour</h2>
+        <div class="sub">เดินชมห้อง Casual Lane 4×10 ได้แบบ Matterport</div>
+      </div>
+    </div>
+
+    <div id="viewer-wrapper">
+      <canvas id="viewer-canvas"></canvas>
+      <div class="viewer-hint" id="hint">คลิกลาก = หมุนมุมมอง &middot; Scroll = ซูม &middot; WASD = เดิน</div>
+      <div class="viewer-dims">4m × 10m × 3m</div>
+      <div class="viewer-controls">
+        <button id="btn-dollhouse" class="active" onclick="setView('dollhouse')">Dollhouse</button>
+        <button id="btn-walkthrough" onclick="setView('walkthrough')">Walk-through</button>
+        <button id="btn-floorplan" onclick="setView('floorplan')">Floor Plan</button>
+      </div>
+    </div>
+
+    <div class="ref-gallery">
+      <div>
+        <img src="https://d8j0ntlcm91z4.cloudfront.net/user_37pixmJeYRPtwTOSmiP5MqeYwc7/hf_20260525_035607_a59759bf-dd74-4f57-b8ac-3381adb7edc2.png" alt="Reference 1" loading="lazy">
+        <div class="caption">AI Reference — View 1</div>
+      </div>
+      <div>
+        <img src="https://d8j0ntlcm91z4.cloudfront.net/user_37pixmJeYRPtwTOSmiP5MqeYwc7/hf_20260525_035607_ca384315-ea0f-42c8-b6c1-b8d7e26845d6.png" alt="Reference 2" loading="lazy">
+        <div class="caption">AI Reference — View 2</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 2: PRICING -->
+  <section>
+    <div class="section-header">
+      <div class="section-icon icon-price">$</div>
+      <div>
+        <h2>ราคาอุปกรณ์</h2>
+        <div class="sub">แว่น VR 4 ตัว + คอม 4 เครื่อง</div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title">แว่น VR — Meta Quest 3 (512 GB)<span class="tag">บ.แฮปปี้คอนโซล</span></div>
+      <table>
+        <thead><tr><th>รายการ</th><th class="text-center">จำนวน</th><th class="text-right">ราคา/ชิ้น</th><th class="text-right">รวม</th></tr></thead>
+        <tbody>
+          <tr><td>Meta Quest 3 (512 GB)<br><span class="spec">หิ้ว ไม่มีประกัน</span></td><td class="text-center">4</td><td class="text-right">20,990</td><td class="text-right">83,960</td></tr>
+          <tr><td>ค่าจัดส่ง EMS</td><td class="text-center">2</td><td class="text-right">250</td><td class="text-right">500</td></tr>
+          <tr><td colspan="3" class="text-right" style="color:var(--muted)">รวมก่อน VAT</td><td class="text-right">84,460</td></tr>
+          <tr><td colspan="3" class="text-right" style="color:var(--muted)">VAT 7%</td><td class="text-right">5,912</td></tr>
+          <tr class="total-row"><td colspan="3" class="text-right">รวม VR (VAT)</td><td class="text-right highlight">90,372</td></tr>
+        </tbody>
+      </table>
+      <div class="note">Quote BHPC690514 &middot; 21 พ.ค. 2026 &middot; ใบ quote เดิม 10 เครื่อง = 225,128 บาท</div>
+    </div>
+    <div class="card">
+      <div class="card-title">คอมพิวเตอร์ — Gaming PC<span class="tag">iHAVECPU</span></div>
+      <table>
+        <thead><tr><th>Set</th><th>Spec</th><th class="text-right">ราคา/เครื่อง</th><th class="text-center">เหมาะกับ</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Set 1</strong><br><span class="spec">Basic</span></td><td>Ryzen 5 5500GT / 16GB DDR4 / 512GB M.2 / 550W</td><td class="text-right">15,490</td><td class="text-center" style="color:var(--muted)">PC ทั่วไป</td></tr>
+          <tr style="background:rgba(6,182,212,.05)"><td><strong>Set 2</strong><br><span class="spec" style="background:rgba(6,182,212,.2);color:var(--cyan)">แนะนำ</span></td><td>i5-14400F / <strong>RTX 5060 8GB</strong> / 32GB DDR5 / 1TB / 650W<br><span class="spec">+ MB upgrade TUF B760M</span></td><td class="text-right highlight">46,090</td><td class="text-center" style="color:var(--cyan)">VR Gaming</td></tr>
+          <tr><td><strong>Set 3</strong><br><span class="spec">High-End</span></td><td>Core Ultra 7 270K+ / <strong>RTX 5090 32GB</strong> / 32GB DDR5 / 1TB / 1200W</td><td class="text-right">175,990</td><td class="text-center" style="color:var(--muted)">Server / Render</td></tr>
+        </tbody>
+      </table>
+      <table style="margin-top:16px">
+        <thead><tr><th colspan="4" style="color:var(--cyan)">คำนวณสำหรับ 4 เครื่อง (Set 2 Gaming)</th></tr></thead>
+        <tbody>
+          <tr><td>Gaming PC (i5 + RTX 5060) × 4</td><td></td><td></td><td class="text-right">184,360</td></tr>
+          <tr><td>WiFi Card ASUS PCE-AX3000 × 4</td><td></td><td></td><td class="text-right">4,200</td></tr>
+          <tr><td colspan="3" class="text-right" style="color:var(--muted)">รวมก่อน VAT</td><td class="text-right">188,560</td></tr>
+          <tr><td colspan="3" class="text-right" style="color:var(--muted)">VAT 7%</td><td class="text-right">13,199</td></tr>
+          <tr class="total-row"><td colspan="3" class="text-right">รวมคอม (VAT)</td><td class="text-right highlight">201,759</td></tr>
+        </tbody>
+      </table>
+      <div class="note">Quote QT-256905-0301 &middot; 21 พ.ค. 2026 &middot; ราคายืนถึง 28 พ.ค. 2026</div>
+    </div>
+    <div class="summary-box">
+      <div class="label">รวมอุปกรณ์ทั้งหมด (แว่น 4 + คอม 4)</div>
+      <div class="amount">~292,131<span class="unit">บาท</span></div>
+      <div class="breakdown"><div>VR × 4: <span>90,372</span></div><div>PC × 4: <span>201,759</span></div></div>
+    </div>
+  </section>
+
+  <!-- SECTION 3: LED -->
+  <section>
+    <div class="section-header">
+      <div class="section-icon icon-led">&#9632;</div>
+      <div>
+        <h2>จอ LED — ขนาดที่เหมาะกับพื้นที่ 4×10</h2>
+        <div class="sub">3 ตัวเลือก สำหรับห้อง 40 ตร.ม.</div>
+      </div>
+    </div>
+    <div class="led-grid">
+      <div class="led-option"><h3>Option A</h3><div class="size">4m × 10m</div><div class="sqm">40 ตร.ม. &middot; LED Floor เต็มพื้น</div><div class="desc">LED floor ปูเต็มทั้งห้อง — Immersive สูงสุด แต่ต้นทุนสูง</div></div>
+      <div class="led-option recommended"><h3>Option B</h3><div class="size">3.5m × 8m</div><div class="sqm">28 ตร.ม. &middot; LED Floor เฉพาะ Play Area</div><div class="desc">เว้นขอบ 0.25m + ทางเดินหัว-ท้ายห้อง — ประหยัดกว่า ยังเล่นได้สบาย</div></div>
+      <div class="led-option"><h3>Option C</h3><div class="size">3×6 + 4×2.5</div><div class="sqm">28 ตร.ม. &middot; LED Floor + LED Wall</div><div class="desc">แยก zone: พื้น LED 18 ตร.ม. สำหรับเล่น + ผนังจอ 10 ตร.ม. สำหรับ Spectator</div></div>
+    </div>
+    <div class="note" style="margin-top:16px">หมายเหตุ: ราคา LED ต่อ ตร.ม. ขึ้นกับ pixel pitch (P2.5/P3.91/P4.81) — ต้องขอใบเสนอราคาจากผู้ผลิตจอ LED แยก</div>
+  </section>
+
+</div>
+
+<footer>
+  Fortal XR Arena &middot; Casual Lane 4×10 Brief &middot; Prepared 25 พ.ค. 2026<br>
+  <a href="https://fortal-xr-arena.web.app" target="_blank">fortal-xr-arena.web.app</a>
+</footer>
+
+<!-- Three.js -->
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}
+</script>
+<script type="module">
+import * as THREE from 'three';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+
+const canvas = document.getElementById('viewer-canvas');
+const wrapper = document.getElementById('viewer-wrapper');
+const hint = document.getElementById('hint');
+
+const W = 4, L = 10, H = 3;
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x080c14);
+scene.fog = new THREE.Fog(0x080c14, 15, 25);
+
+const camera = new THREE.PerspectiveCamera(60, wrapper.clientWidth / wrapper.clientHeight, 0.1, 100);
+camera.position.set(8, 7, 10);
+
+const renderer = new THREE.WebGLRenderer({canvas, antialias: true});
+renderer.setSize(wrapper.clientWidth, wrapper.clientHeight);
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.2;
+
+const controls = new OrbitControls(camera, canvas);
+controls.enableDamping = true;
+controls.dampingFactor = 0.05;
+controls.target.set(W/2, 1, L/2);
+controls.maxPolarAngle = Math.PI * 0.85;
+controls.minDistance = 2;
+controls.maxDistance = 20;
+
+// Lights
+const ambient = new THREE.AmbientLight(0x334466, 0.4);
+scene.add(ambient);
+
+const dirLight = new THREE.DirectionalLight(0xffffff, 0.6);
+dirLight.position.set(5, 8, 5);
+dirLight.castShadow = true;
+dirLight.shadow.mapSize.set(1024, 1024);
+scene.add(dirLight);
+
+// LED Floor
+const floorGeo = new THREE.PlaneGeometry(W, L);
+const floorMat = new THREE.MeshStandardMaterial({
+  color: 0x1a1a2e,
+  emissive: 0x2233aa,
+  emissiveIntensity: 0.3,
+  metalness: 0.8,
+  roughness: 0.2
+});
+const floor = new THREE.Mesh(floorGeo, floorMat);
+floor.rotation.x = -Math.PI / 2;
+floor.position.set(W/2, 0, L/2);
+floor.receiveShadow = true;
+scene.add(floor);
+
+// LED Floor Tiles — uniform grid with animated glow
+const tileSize = 0.5;
+const gap = 0.02;
+const cols = Math.floor(W / tileSize);
+const rows = Math.floor(L / tileSize);
+const tiles = [];
+const tileGeo = new THREE.PlaneGeometry(tileSize - gap, tileSize - gap);
+
+for (let col = 0; col < cols; col++) {
+  for (let row = 0; row < rows; row++) {
+    const mat = new THREE.MeshStandardMaterial({
+      color: 0x0a0a1a,
+      emissive: 0x2244aa,
+      emissiveIntensity: 0.15,
+      metalness: 0.9,
+      roughness: 0.15,
+      transparent: true,
+      opacity: 0.95
+    });
+    const tile = new THREE.Mesh(tileGeo, mat);
+    tile.rotation.x = -Math.PI / 2;
+    tile.position.set(
+      col * tileSize + tileSize / 2,
+      0.006,
+      row * tileSize + tileSize / 2
+    );
+    tile.receiveShadow = true;
+    tile.userData = { col, row, phase: Math.random() * Math.PI * 2 };
+    scene.add(tile);
+    tiles.push(tile);
+  }
+}
+
+// Grid border lines
+const borderMat = new THREE.LineBasicMaterial({color: 0x3355cc, transparent: true, opacity: 0.3});
+for (let x = 0; x <= W; x += tileSize) {
+  const pts = [new THREE.Vector3(x, 0.008, 0), new THREE.Vector3(x, 0.008, L)];
+  scene.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), borderMat));
+}
+for (let z = 0; z <= L; z += tileSize) {
+  const pts = [new THREE.Vector3(0, 0.008, z), new THREE.Vector3(W, 0.008, z)];
+  scene.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), borderMat));
+}
+
+// Walls
+const wallMat = new THREE.MeshStandardMaterial({color: 0x1a1f2e, roughness: 0.9, metalness: 0.1});
+
+// Back wall (far end) — with projector screen
+const backWall = new THREE.Mesh(new THREE.PlaneGeometry(W, H), wallMat);
+backWall.position.set(W/2, H/2, 0);
+scene.add(backWall);
+
+// Projector screen on back wall
+const projImg = new Image();
+projImg.crossOrigin = 'anonymous';
+projImg.src = 'wall-projector.jpg';
+projImg.onload = () => {
+  const projTex = new THREE.Texture(projImg);
+  projTex.needsUpdate = true;
+  projTex.colorSpace = THREE.SRGBColorSpace;
+  const aspect = projImg.width / projImg.height;
+  const screenH = H * 0.7;
+  const screenW = Math.min(W * 0.9, screenH * aspect);
+  const screenMat = new THREE.MeshStandardMaterial({
+    map: projTex,
+    emissiveMap: projTex,
+    emissive: 0xffffff,
+    emissiveIntensity: 0.6,
+    roughness: 0.3,
+    metalness: 0.0,
+    transparent: true,
+  });
+  const screen = new THREE.Mesh(new THREE.PlaneGeometry(screenW, screenH), screenMat);
+  screen.position.set(W/2, H * 0.55, 0.01);
+  scene.add(screen);
+
+  // Glow frame around screen
+  const frameMat = new THREE.MeshBasicMaterial({color: 0x4466ff, transparent: true, opacity: 0.15});
+  const frameGlow = new THREE.Mesh(new THREE.PlaneGeometry(screenW + 0.15, screenH + 0.15), frameMat);
+  frameGlow.position.set(W/2, H * 0.55, 0.005);
+  scene.add(frameGlow);
+
+  // Projector light cone
+  const projLight = new THREE.SpotLight(0xddeeff, 0.8, 12, Math.PI/5, 0.6);
+  projLight.position.set(W/2, H - 0.15, L * 0.6);
+  projLight.target.position.set(W/2, H * 0.5, 0);
+  scene.add(projLight);
+  scene.add(projLight.target);
+
+  // Projector box on ceiling
+  const projBox = new THREE.Mesh(
+    new THREE.BoxGeometry(0.25, 0.12, 0.35),
+    new THREE.MeshStandardMaterial({color: 0x333333, metalness: 0.5})
+  );
+  projBox.position.set(W/2, H - 0.06, L * 0.6);
+  scene.add(projBox);
+  const lens = new THREE.Mesh(
+    new THREE.CylinderGeometry(0.04, 0.04, 0.06, 8),
+    new THREE.MeshStandardMaterial({color: 0x111111, emissive: 0x88aaff, emissiveIntensity: 0.5})
+  );
+  lens.rotation.x = Math.PI / 2;
+  lens.position.set(W/2, H - 0.08, L * 0.6 - 0.18);
+  scene.add(lens);
+};
+
+// Front wall (entrance — with opening)
+const frontWallL = new THREE.Mesh(new THREE.PlaneGeometry(1, H), wallMat);
+frontWallL.position.set(0.5, H/2, L);
+frontWallL.rotation.y = Math.PI;
+scene.add(frontWallL);
+const frontWallR = new THREE.Mesh(new THREE.PlaneGeometry(1, H), wallMat);
+frontWallR.position.set(W-0.5, H/2, L);
+frontWallR.rotation.y = Math.PI;
+scene.add(frontWallR);
+const frontWallTop = new THREE.Mesh(new THREE.PlaneGeometry(W-2, 0.8), wallMat);
+frontWallTop.position.set(W/2, H-0.4, L);
+frontWallTop.rotation.y = Math.PI;
+scene.add(frontWallTop);
+
+// Left wall
+const leftWall = new THREE.Mesh(new THREE.PlaneGeometry(L, H), wallMat);
+leftWall.rotation.y = Math.PI/2;
+leftWall.position.set(0, H/2, L/2);
+scene.add(leftWall);
+
+// Right wall
+const rightWall = new THREE.Mesh(new THREE.PlaneGeometry(L, H), wallMat);
+rightWall.rotation.y = -Math.PI/2;
+rightWall.position.set(W, H/2, L/2);
+scene.add(rightWall);
+
+// Ceiling
+const ceilMat = new THREE.MeshStandardMaterial({color: 0x111520, roughness: 0.95});
+const ceil = new THREE.Mesh(new THREE.PlaneGeometry(W, L), ceilMat);
+ceil.rotation.x = Math.PI/2;
+ceil.position.set(W/2, H, L/2);
+scene.add(ceil);
+
+// RGB accent strips on walls
+function addLightStrip(x, z, rotY, color, len) {
+  const stripGeo = new THREE.PlaneGeometry(0.05, len);
+  const stripMat = new THREE.MeshBasicMaterial({color, transparent: true, opacity: 0.9});
+  const strip = new THREE.Mesh(stripGeo, stripMat);
+  strip.rotation.y = rotY;
+  strip.position.set(x, H/2, z);
+  scene.add(strip);
+  const light = new THREE.PointLight(color, 2, 4);
+  light.position.set(x + (rotY > 0 ? 0.3 : -0.3), 1.5, z);
+  scene.add(light);
+}
+// Left wall strips
+addLightStrip(0.02, 2, Math.PI/2, 0x6366f1, 2.5);
+addLightStrip(0.02, 5, Math.PI/2, 0x06b6d4, 2.5);
+addLightStrip(0.02, 8, Math.PI/2, 0x8b5cf6, 2.5);
+// Right wall strips
+addLightStrip(W-0.02, 2, -Math.PI/2, 0x8b5cf6, 2.5);
+addLightStrip(W-0.02, 5, -Math.PI/2, 0x06b6d4, 2.5);
+addLightStrip(W-0.02, 8, -Math.PI/2, 0x6366f1, 2.5);
+
+// Ceiling track lights
+for (let z = 1.5; z < L; z += 2.5) {
+  const spotGeo = new THREE.CylinderGeometry(0.08, 0.12, 0.15);
+  const spotMat = new THREE.MeshStandardMaterial({color: 0x333333, emissive: 0xffffff, emissiveIntensity: 0.5});
+  const spot = new THREE.Mesh(spotGeo, spotMat);
+  spot.position.set(W/2, H - 0.08, z);
+  scene.add(spot);
+  const sl = new THREE.SpotLight(0xffeedd, 1.5, 5, Math.PI/6, 0.5);
+  sl.position.set(W/2, H - 0.15, z);
+  sl.target.position.set(W/2, 0, z);
+  scene.add(sl);
+  scene.add(sl.target);
+}
+
+// Tracking cameras on ceiling
+function addCamera(x, z) {
+  const body = new THREE.Mesh(new THREE.BoxGeometry(0.15, 0.1, 0.2), new THREE.MeshStandardMaterial({color: 0xcccccc}));
+  body.position.set(x, H - 0.1, z);
+  scene.add(body);
+  const lens = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.04, 0.08, 8), new THREE.MeshStandardMaterial({color: 0x222222}));
+  lens.rotation.x = Math.PI/2;
+  lens.position.set(x, H - 0.12, z + 0.12);
+  scene.add(lens);
+}
+addCamera(0.5, 1);
+addCamera(W-0.5, 1);
+addCamera(0.5, L-1);
+addCamera(W-0.5, L-1);
+
+// Load Meshy VR Player model (GLB)
+const loader = new GLTFLoader();
+const people = [];
+const playerSpots = [
+  {x: 1, z: 2.5, rotY: 0.3},
+  {x: 3, z: 3.5, rotY: -0.5},
+  {x: 1, z: 7, rotY: 0.8},
+  {x: 3, z: 6.5, rotY: -0.3},
+];
+
+const glbUrl = 'https://assets.meshy.ai/332a1baf-bd78-47e5-8320-5da6a9537c81/tasks/019e5d6a-2ef7-78e2-b4c3-fb1678737dad/output/model.glb?Expires=4933267200&Signature=LSNAIhS6l5HZev0hl0UyVi4iNJ8Y55jLPiMALfQxqDlZThO5NEoeBoK8OkswxfKKcXijyU2VyqFJxstQGj~8W5OwecI6MdHnAaVqdpJFa1ivoJtS2fEKtEej~JLHUvi6H0Pblh~ho41O-l5BxnhYK6zAOjLow2dlVLaIZxIef0~wRvpHlC5fJBCeEk1KRLSQosQvmHSluXOHEWhWnrR81tCwwK5RTrdwQ-Utj4eCYT-NngEB5yFjq1AULIO~KzVA3SVId-W23ExOVw2gfZT4qSHXz7l9dMKwCjUvPBAb-B94XX49sQT6AaxfmR-0XrhrJHL0DZ-G258Sg0xkXZM6Zg__&Key-Pair-Id=K1VGYTHIYLM9UM';
+loader.load(glbUrl, (gltf) => {
+  const model = gltf.scene;
+  const box = new THREE.Box3().setFromObject(model);
+  const size = box.getSize(new THREE.Vector3());
+  const targetHeight = 1.7;
+  const scale = targetHeight / size.y;
+  model.scale.setScalar(scale);
+  const bottomY = box.min.y * scale;
+
+  playerSpots.forEach(({x, z, rotY}) => {
+    const clone = model.clone();
+    clone.position.set(x, -bottomY, z);
+    clone.rotation.y = rotY;
+    clone.traverse(child => { if (child.isMesh) child.castShadow = true; });
+    scene.add(clone);
+    people.push(clone);
+  });
+}, undefined, (err) => {
+  console.warn('GLB load failed, using fallback geometry', err);
+  playerSpots.forEach(({x, z, rotY}) => {
+    const g = new THREE.Group();
+    const body = new THREE.Mesh(new THREE.CapsuleGeometry(0.15, 0.8, 4, 8), new THREE.MeshStandardMaterial({color: 0x667788}));
+    body.position.y = 0.9;
+    g.add(body);
+    const head = new THREE.Mesh(new THREE.SphereGeometry(0.12, 8, 8), new THREE.MeshStandardMaterial({color: 0xf0c8a0}));
+    head.position.y = 1.55;
+    g.add(head);
+    const hset = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.08, 0.1), new THREE.MeshStandardMaterial({color: 0xeee}));
+    hset.position.set(0, 1.55, 0.1);
+    g.add(hset);
+    g.position.set(x, 0, z);
+    g.rotation.y = rotY;
+    scene.add(g);
+    people.push(g);
+  });
+});
+
+// Player zone markings
+const zoneMat = new THREE.MeshBasicMaterial({color: 0x6366f1, transparent: true, opacity: 0.25});
+[[0.3,1.5],[0.3,5.5],[2.3,1.5],[2.3,5.5]].forEach(([x,z]) => {
+  const zone = new THREE.Mesh(new THREE.PlaneGeometry(1.4, 2.5), zoneMat);
+  zone.rotation.x = -Math.PI/2;
+  zone.position.set(x + 0.7, 0.008, z + 1.25);
+  scene.add(zone);
+});
+
+// Equipment shelf (right side near entrance)
+const shelfMat = new THREE.MeshStandardMaterial({color: 0x222233, roughness: 0.6});
+const shelf = new THREE.Mesh(new THREE.BoxGeometry(0.6, 1, 0.4), shelfMat);
+shelf.position.set(W - 0.35, 0.5, L - 0.8);
+scene.add(shelf);
+// VR headsets on shelf
+for (let i = 0; i < 3; i++) {
+  const h = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.06, 0.08), new THREE.MeshStandardMaterial({color: 0xeeeeee, metalness: 0.5}));
+  h.position.set(W - 0.35 + (i-1)*0.15, 1.05, L - 0.8);
+  scene.add(h);
+}
+
+// Dimension labels (3D text as sprites)
+function makeLabel(text, pos) {
+  const c = document.createElement('canvas');
+  c.width = 200; c.height = 50;
+  const ctx = c.getContext('2d');
+  ctx.fillStyle = '#06b6d4';
+  ctx.font = 'bold 24px monospace';
+  ctx.textAlign = 'center';
+  ctx.fillText(text, 100, 32);
+  const tex = new THREE.CanvasTexture(c);
+  const mat = new THREE.SpriteMaterial({map: tex, transparent: true, opacity: 0.8});
+  const sprite = new THREE.Sprite(mat);
+  sprite.scale.set(1.5, 0.4, 1);
+  sprite.position.copy(pos);
+  scene.add(sprite);
+}
+makeLabel('4 m', new THREE.Vector3(W/2, 0.15, L + 0.5));
+makeLabel('10 m', new THREE.Vector3(-0.6, 0.15, L/2));
+makeLabel('3 m', new THREE.Vector3(-0.6, H/2, 0));
+
+// View presets
+const views = {
+  dollhouse: {pos: new THREE.Vector3(8, 7, 10), target: new THREE.Vector3(W/2, 0.5, L/2)},
+  walkthrough: {pos: new THREE.Vector3(W/2, 1.6, L - 0.5), target: new THREE.Vector3(W/2, 1.5, L/2 - 2)},
+  floorplan: {pos: new THREE.Vector3(W/2, 12, L/2), target: new THREE.Vector3(W/2, 0, L/2)}
+};
+let currentView = 'dollhouse';
+
+function setView(name) {
+  currentView = name;
+  document.querySelectorAll('.viewer-controls button').forEach(b => b.classList.remove('active'));
+  document.getElementById('btn-' + name).classList.add('active');
+
+  const v = views[name];
+  const startPos = camera.position.clone();
+  const startTarget = controls.target.clone();
+  const dur = 1000;
+  const startTime = performance.now();
+
+  function anim(now) {
+    const t = Math.min((now - startTime) / dur, 1);
+    const ease = t < 0.5 ? 4*t*t*t : 1 - Math.pow(-2*t+2,3)/2;
+    camera.position.lerpVectors(startPos, v.pos, ease);
+    controls.target.lerpVectors(startTarget, v.target, ease);
+    controls.update();
+    if (t < 1) requestAnimationFrame(anim);
+  }
+  requestAnimationFrame(anim);
+
+  const hints = {
+    dollhouse: 'คลิกลาก = หมุน &middot; Scroll = ซูม',
+    walkthrough: 'คลิกลาก = มองรอบตัว &middot; WASD = เดิน &middot; Scroll = เข้า/ออก',
+    floorplan: 'มุมบน — ดูผังห้อง &middot; Scroll = ซูม'
+  };
+  hint.innerHTML = hints[name];
+  hint.style.opacity = 1;
+  setTimeout(() => hint.style.opacity = 0, 3000);
+}
+window.setView = setView;
+
+// WASD walking in walkthrough mode
+const keys = {};
+document.addEventListener('keydown', e => keys[e.key.toLowerCase()] = true);
+document.addEventListener('keyup', e => keys[e.key.toLowerCase()] = false);
+
+function handleWalk() {
+  if (currentView !== 'walkthrough') return;
+  const speed = 0.05;
+  const dir = new THREE.Vector3();
+  camera.getWorldDirection(dir);
+  dir.y = 0;
+  dir.normalize();
+  const right = new THREE.Vector3().crossVectors(dir, new THREE.Vector3(0,1,0));
+
+  if (keys['w']) { camera.position.addScaledVector(dir, speed); controls.target.addScaledVector(dir, speed); }
+  if (keys['s']) { camera.position.addScaledVector(dir, -speed); controls.target.addScaledVector(dir, -speed); }
+  if (keys['a']) { camera.position.addScaledVector(right, -speed); controls.target.addScaledVector(right, -speed); }
+  if (keys['d']) { camera.position.addScaledVector(right, speed); controls.target.addScaledVector(right, speed); }
+}
+
+// Subtle animation
+const clock = new THREE.Clock();
+function animate() {
+  requestAnimationFrame(animate);
+  const t = clock.getElapsedTime();
+
+  // Subtle people sway
+  people.forEach((p, i) => {
+    p.rotation.y += Math.sin(t * 0.5 + i * 1.5) * 0.001;
+    p.position.y = (p.userData.baseY || 0) + Math.sin(t * 1.2 + i) * 0.005;
+  });
+
+  // LED floor tile animation — wave ripple + random sparkle
+  const waveSpeed = 1.2;
+  const waveLen = 3.0;
+  tiles.forEach(tile => {
+    const {col, row, phase} = tile.userData;
+    const cx = col * tileSize + tileSize / 2;
+    const cz = row * tileSize + tileSize / 2;
+    const dist = Math.sqrt((cx - W/2) ** 2 + (cz - L/2) ** 2);
+    const wave = Math.sin(t * waveSpeed - dist / waveLen + phase) * 0.5 + 0.5;
+    const sparkle = Math.sin(t * 4.5 + phase * 10) > 0.92 ? 0.6 : 0;
+    const intensity = 0.08 + wave * 0.35 + sparkle;
+    tile.material.emissiveIntensity = intensity;
+    const hue = (dist * 0.08 + t * 0.05) % 1;
+    tile.material.emissive.setHSL(0.6 + hue * 0.15, 0.8, 0.35 + wave * 0.15);
+  });
+  floorMat.emissiveIntensity = 0.15 + Math.sin(t * 0.8) * 0.05;
+
+  handleWalk();
+  controls.update();
+  renderer.render(scene, camera);
+}
+animate();
+
+// Resize
+window.addEventListener('resize', () => {
+  const w = wrapper.clientWidth;
+  const h = wrapper.clientHeight;
+  camera.aspect = w / h;
+  camera.updateProjectionMatrix();
+  renderer.setSize(w, h);
+});
+
+// Hide hint
+setTimeout(() => hint.style.opacity = 0, 4000);
+</script>
+
+</body>
+</html>

@@ -1,0 +1,12 @@
+{
+  "hosting": {
+    "site": "casual-lane-brief",
+    "public": ".",
+    "ignore": [
+      "firebase.json",
+      ".git/**",
+      ".gitignore",
+      "node_modules/**"
+    ]
+  }
+}
